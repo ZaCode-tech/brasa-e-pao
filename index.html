@@ -355,6 +355,143 @@ section{padding:clamp(72px,10vw,130px) var(--pad-x);position:relative}
 <body>
 <div class="grain" aria-hidden="true"></div>
 <style>
+/* ---------- montador de burger ---------- */
+.montador{background:radial-gradient(70% 55% at 22% 38%,rgba(255,107,26,.13),transparent 62%),linear-gradient(180deg,var(--carvao),#18100a 45%,var(--carvao))}
+.montador-grade{display:grid;gap:clamp(30px,5vw,60px);align-items:start}
+@media(min-width:980px){.montador-grade{grid-template-columns:1.05fr 1fr}}
+.palco-burger{
+  position:relative;border-radius:30px;overflow:clip;isolation:isolate;
+  background:radial-gradient(75% 60% at 50% 30%,rgba(255,138,42,.22),transparent 65%),linear-gradient(180deg,#241710,#150e08 78%);
+  border:1px solid rgba(255,138,42,.28);
+  padding:clamp(24px,4vw,40px) 18px 30px;
+  box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.palco-burger::before{content:"";position:absolute;inset:auto -20% -32% -20%;height:55%;background:radial-gradient(50% 100% at 50% 100%,rgba(255,107,26,.35),transparent 70%);z-index:-1}
+.palco-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;position:relative;z-index:3}
+.palco-nome{font-family:var(--fonte-display);text-transform:uppercase;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.02;max-width:12ch}
+.palco-nome small{display:block;font-family:var(--fonte-serif);font-style:italic;text-transform:none;color:var(--ambar);font-size:.62em;letter-spacing:0;margin-top:4px}
+.preco-vivo{text-align:right;flex:none}
+.preco-vivo .rotulo{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--creme-45)}
+.preco-vivo .valor{font-family:var(--fonte-display);font-size:clamp(2rem,5vw,3rem);color:var(--ambar);line-height:1;display:inline-block}
+.pilha-burger{
+  position:relative;z-index:2;margin:26px auto 0;width:min(360px,86%);
+  display:flex;flex-direction:column;align-items:center;
+  filter:drop-shadow(0 26px 26px rgba(0,0,0,.55));
+}
+.camada{position:relative;width:100%;flex:none;margin-top:-7px}
+.camada:first-child{margin-top:0}
+.camada-pao-topo{height:86px;width:96%;border-radius:170px 170px 26px 26px/120px 120px 22px 22px;
+  background:
+    radial-gradient(ellipse 9px 5px at 22% 34%,#ffe9bd 98%,transparent),radial-gradient(ellipse 9px 5px at 38% 20%,#ffe9bd 98%,transparent),
+    radial-gradient(ellipse 9px 5px at 55% 30%,#ffe9bd 98%,transparent),radial-gradient(ellipse 9px 5px at 70% 18%,#ffe9bd 98%,transparent),
+    radial-gradient(ellipse 9px 5px at 82% 38%,#ffe9bd 98%,transparent),radial-gradient(ellipse 9px 5px at 30% 52%,#f7d492 98%,transparent),
+    radial-gradient(ellipse 9px 5px at 64% 50%,#f7d492 98%,transparent),
+    linear-gradient(180deg,#f4b45e 0%,#e08a35 55%,#b96a24 100%);
+  box-shadow:inset 0 -14px 22px rgba(120,58,8,.45),inset 0 12px 18px rgba(255,255,255,.35);z-index:30}
+.camada-pao-base{height:44px;width:94%;border-radius:16px 16px 60px 60px/14px 14px 44px 44px;
+  background:linear-gradient(180deg,#f0d9ae 0%,#e3ac63 38%,#c07c33 100%);
+  box-shadow:inset 0 8px 12px rgba(255,255,255,.4),inset 0 -10px 16px rgba(120,58,8,.4)}
+.camada-blend{height:40px;width:100%;border-radius:22px;
+  background:
+    radial-gradient(circle 3px at 14% 40%,rgba(0,0,0,.5) 98%,transparent),radial-gradient(circle 4px at 34% 62%,rgba(0,0,0,.45) 98%,transparent),
+    radial-gradient(circle 3px at 58% 34%,rgba(255,180,110,.35) 98%,transparent),radial-gradient(circle 4px at 78% 58%,rgba(0,0,0,.5) 98%,transparent),
+    radial-gradient(circle 3px at 90% 40%,rgba(255,180,110,.3) 98%,transparent),
+    linear-gradient(180deg,#7a4326 0%,#5a2d17 45%,#3d1d0e 100%);
+  box-shadow:inset 0 6px 10px rgba(255,190,130,.28),inset 0 -9px 14px rgba(0,0,0,.55)}
+.camada-queijo{height:30px;width:104%;margin-inline:-2%;
+  background:linear-gradient(180deg,#ffc63d,#ff9d1c 70%,#f07f0a);
+  clip-path:polygon(0 0,100% 0,100% 38%,94% 38%,92% 96%,87% 44%,76% 44%,73% 78%,68% 40%,54% 40%,51% 100%,45% 42%,32% 42%,29% 72%,24% 40%,12% 40%,9% 88%,5% 42%,0 42%);
+  filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.camada-fondue{height:34px;width:106%;margin-inline:-3%;
+  background:linear-gradient(180deg,#ffe08a,#ffb52e 65%,#f59a12);
+  clip-path:polygon(0 0,100% 0,100% 34%,96% 34%,94% 100%,89% 40%,79% 40%,76% 84%,71% 38%,58% 38%,55% 100%,49% 40%,37% 40%,34% 78%,29% 38%,16% 38%,13% 96%,8% 40%,0 40%);
+  filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.camada-bacon{height:26px;width:102%;margin-inline:-1%;border-radius:8px;
+  background:repeating-linear-gradient(96deg,#a83226 0 26px,#e88a72 26px 34px,#8e271c 34px 58px,#f0b09a 58px 65px);
+  box-shadow:inset 0 5px 7px rgba(255,255,255,.22),inset 0 -6px 9px rgba(0,0,0,.4);transform:rotate(-1deg)}
+.camada-ovo{height:34px;width:92%;border-radius:50% 46% 52% 48%/70% 64% 60% 66%;
+  background:radial-gradient(circle 21px at 50% 52%,#ffb52e 0 62%,#f59a12 78%,transparent 80%),radial-gradient(ellipse 52% 88% at 50% 50%,#fff8ec 0 78%,#f3e2c2 100%);
+  box-shadow:inset 0 -6px 10px rgba(160,110,40,.35)}
+.camada-onion{height:32px;width:96%;
+  background:
+    radial-gradient(circle 17px at 16% 50%,transparent 55%,#e8a33d 58% 78%,#b96f1c 96%,transparent),
+    radial-gradient(circle 19px at 38% 50%,transparent 55%,#f0b04a 58% 78%,#c07c24 96%,transparent),
+    radial-gradient(circle 17px at 60% 50%,transparent 55%,#e8a33d 58% 78%,#b96f1c 96%,transparent),
+    radial-gradient(circle 19px at 82% 50%,transparent 55%,#f0b04a 58% 78%,#c07c24 96%,transparent);
+  filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.camada-cebola{height:24px;width:94%;border-radius:12px;
+  background:repeating-linear-gradient(88deg,rgba(214,138,52,.95) 0 7px,rgba(150,84,26,.95) 7px 11px,rgba(240,180,90,.9) 11px 16px);
+  box-shadow:inset 0 -7px 10px rgba(90,45,5,.5)}
+.camada-salada{height:30px;width:106%;margin-inline:-3%;
+  background:linear-gradient(180deg,#8fce4e,#5da332 75%);
+  clip-path:polygon(0 18%,6% 42%,12% 14%,20% 46%,28% 16%,36% 48%,44% 18%,52% 50%,60% 16%,68% 48%,76% 18%,84% 46%,92% 16%,100% 40%,100% 66%,92% 88%,84% 64%,76% 92%,68% 66%,60% 94%,52% 68%,44% 92%,36% 66%,28% 90%,20% 64%,12% 88%,6% 62%,0 80%)}
+.camada-tomate{height:22px;width:90%;border-radius:12px;
+  background:radial-gradient(ellipse 30% 90% at 28% 50%,rgba(255,170,140,.75),transparent 70%),radial-gradient(ellipse 30% 90% at 72% 50%,rgba(255,170,140,.75),transparent 70%),linear-gradient(180deg,#e8483a,#c22e24);
+  box-shadow:inset 0 5px 8px rgba(255,255,255,.3),inset 0 -6px 9px rgba(90,10,5,.45)}
+.camada-picles{height:20px;width:88%;
+  background:radial-gradient(ellipse 34px 11px at 18% 50%,#9dbb4a 0 62%,#6d8a2e 82%,transparent),radial-gradient(ellipse 34px 11px at 50% 50%,#a8c456 0 62%,#749233 82%,transparent),radial-gradient(ellipse 34px 11px at 82% 50%,#9dbb4a 0 62%,#6d8a2e 82%,transparent)}
+.camada-molho{height:24px;width:100%;
+  background:linear-gradient(180deg,#fff3d9,#f3d9a4);
+  clip-path:polygon(0 0,100% 0,100% 36%,93% 36%,91% 88%,86% 40%,74% 40%,71% 70%,66% 38%,52% 38%,49% 94%,44% 40%,31% 40%,28% 66%,23% 38%,11% 38%,8% 80%,4% 40%,0 40%);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.camada-barbecue{background:linear-gradient(180deg,#8a4a22,#5f2d12)}
+.prato{width:min(400px,94%);height:34px;margin:2px auto 0;border-radius:50%;
+  background:radial-gradient(ellipse 50% 100% at 50% 32%,#4a3421 0 55%,#2a1c10 78%,#180f08);
+  box-shadow:0 22px 34px rgba(0,0,0,.6),inset 0 3px 6px rgba(255,255,255,.14)}
+.palco-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;position:relative;z-index:3}
+.palco-acoes .btn{flex:1 1 200px;justify-content:center}
+.btn-foto{background:rgba(243,233,215,.07);border:1px solid rgba(243,233,215,.28);color:var(--creme)}
+.btn-foto:hover{border-color:rgba(255,179,71,.65);background:rgba(255,138,42,.12)}
+.ingredientes{display:grid;gap:10px}
+.ingrediente{
+  display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:16px;
+  background:linear-gradient(165deg,rgba(243,233,215,.055),rgba(243,233,215,.015));
+  border:1px solid var(--linha);transition:border-color .3s,background .3s;
+}
+.ingrediente.ativo{border-color:rgba(255,138,42,.55);background:linear-gradient(165deg,rgba(255,138,42,.13),rgba(255,138,42,.03))}
+.ingrediente .info{flex:1;min-width:0}
+.ingrediente .info b{display:block;font-size:.98rem;line-height:1.25}
+.ingrediente .info span{font-size:.84rem;color:var(--creme-45)}
+.ingrediente .preco-ing{font-weight:800;color:var(--ambar);white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:4px;flex:none}
+.stepper button{
+  width:36px;height:36px;border-radius:50%;cursor:pointer;
+  background:rgba(255,138,42,.12);border:1px solid rgba(255,138,42,.45);color:var(--ambar);
+  font-size:1.15rem;font-weight:800;line-height:1;display:grid;place-items:center;
+  transition:background .25s,color .25s,transform .25s,opacity .25s;
+}
+.stepper button:hover:not(:disabled){background:var(--brasa-grad);color:#221103;transform:scale(1.08)}
+.stepper button:disabled{opacity:.28;cursor:not-allowed}
+.stepper .n{min-width:26px;text-align:center;font-weight:800}
+.montador-base-nota{color:var(--creme-70);font-size:.94rem;margin-bottom:14px}
+.montador-base-nota strong{color:var(--ambar)}
+.nome-burger-campo{margin-top:18px}
+.nome-burger-campo label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--creme-45);margin-bottom:8px}
+.nome-burger-campo input{
+  width:100%;padding:14px 18px;border-radius:14px;font:inherit;font-weight:700;color:var(--creme);
+  background:rgba(243,233,215,.06);border:1px solid var(--linha);outline:none;transition:border-color .3s;
+}
+.nome-burger-campo input:focus{border-color:rgba(255,179,71,.7)}
+.upsell{
+  margin-top:18px;border-radius:20px;padding:20px 22px;position:relative;overflow:clip;
+  background:linear-gradient(150deg,#3a2110,#241407);border:1px solid rgba(255,179,71,.6);
+  box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 44px rgba(255,107,26,.16);
+}
+.upsell h3{font-family:var(--fonte-display);text-transform:uppercase;font-size:1.35rem;line-height:1.1}
+.upsell h3 span{color:var(--ambar)}
+.upsell p{color:var(--creme-70);font-size:.94rem;margin-top:6px}
+.upsell .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.upsell .btn{padding:12px 22px}
+.item-carrinho .composicao{list-style:none;margin-top:7px;display:grid;gap:2px;font-size:.82rem;color:var(--creme-70)}
+.item-carrinho .composicao li{display:flex;gap:7px}
+.item-carrinho .composicao li b{color:var(--ambar);font-weight:800;flex:none}
+@media(max-width:560px){
+  .palco-topo{flex-direction:column}
+  .preco-vivo{text-align:left}
+  .ingrediente{gap:10px;padding:12px 13px}
+  .ingrediente .preco-ing{display:none}
+}
+
 /* ---------- combos ---------- */
 .combos{background:linear-gradient(180deg,var(--carvao),#171009 40%,var(--carvao))}
 .grade-combos{display:grid;gap:22px;grid-template-columns:1fr}
@@ -544,6 +681,7 @@ footer{
   </a>
   <nav class="principal" aria-label="Navegação principal">
     <a href="#cardapio">Cardápio</a>
+    <a href="#montador">Monte o seu</a>
     <a href="#combos">Combos</a>
     <a href="#sobre">Nossa história</a>
     <a href="#local">Onde estamos</a>
@@ -696,6 +834,57 @@ footer{
           </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONTADOR DE BURGER ============ -->
+<section class="montador" id="montador">
+  <div class="miolo">
+    <div class="cabeca reveal">
+      <span class="etiqueta">Monte o seu</span>
+      <h2>Seu burger, <span class="serif">suas regras</span></h2>
+      <p>Empilha camada por camada do seu jeito: o burger se monta na tela, o preço acompanha ao vivo e, quando ficar do seu tamanho, é só jogar no pedido. A gente monta na brasa exatamente nessa ordem.</p>
+    </div>
+
+    <div class="montador-grade">
+      <div class="palco-burger reveal-esq">
+        <div class="palco-topo">
+          <p class="palco-nome"><span id="montador-nome-exibido">Meu Brasa Autoral</span><small>montado por você, selado na brasa</small></p>
+          <div class="preco-vivo" aria-live="polite">
+            <span class="rotulo">Preço ao vivo</span>
+            <span class="valor" id="montador-preco">R$ 29,00</span>
+          </div>
+        </div>
+        <div class="pilha-burger" id="pilha-burger" role="img" aria-label="Visualização do seu burger montado camada por camada"></div>
+        <div class="prato" aria-hidden="true"></div>
+        <div class="palco-acoes">
+          <button type="button" class="btn btn-brasa" id="montador-adicionar">Adicionar ao pedido</button>
+          <button type="button" class="btn btn-foto" id="montador-foto" aria-label="Gerar imagem do burger montado para compartilhar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Foto pros stories
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal-dir">
+        <p class="montador-base-nota">Base inclusa: <strong>pão brioche da casa + blend 180g na brasa + maionese defumada — R$ 20</strong>. Daí pra cima, você manda.</p>
+        <div class="ingredientes" id="lista-ingredientes"></div>
+
+        <div class="upsell" id="montador-upsell" hidden>
+          <h3>Isso virou um <span>monstro</span> 🔥</h3>
+          <p>Com esse tamanho, ele merece companhia: vira <strong>Combo do Monstro</strong> com batata rústica + refrigerante lata por só <strong>+R$ 12</strong> (a batata sozinha sai por R$ 18).</p>
+          <div class="acoes">
+            <button type="button" class="btn btn-brasa" id="upsell-aceitar">Virar combo +R$ 12</button>
+            <button type="button" class="btn btn-fantasma" id="upsell-recusar">Só o burger mesmo</button>
+          </div>
+        </div>
+
+        <div class="nome-burger-campo">
+          <label for="montador-nome">Batiza sua criação</label>
+          <input id="montador-nome" type="text" maxlength="34" placeholder="Ex.: Monstro da Brasa" autocomplete="off">
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1263,6 +1452,9 @@ body.travado{overflow:hidden}
   function total(){ return subtotal() + taxaEntrega(); }
   function totalItens(){ return itens().reduce(function(s,i){ return s + i.qtd; }, 0); }
 
+  function escaparHtml(t){
+    return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
   function renderizar(){
     const lista = $("#lista-itens");
     const vazio = itens().length === 0;
@@ -1270,7 +1462,12 @@ body.travado{overflow:hidden}
     $("#bloco-resumo").style.display = vazio ? "none" : "";
     lista.innerHTML = itens().map(function(i){
       return '<div class="item-carrinho">' +
-        '<div class="info"><p class="nome">' + i.nome + '</p>' +
+        '<div class="info"><p class="nome">' + escaparHtml(i.nome) + '</p>' +
+        (i.composicao && i.composicao.length
+          ? '<ol class="composicao">' + i.composicao.map(function(linha, idx){
+              return '<li><b>' + (idx + 1) + '.</b><span>' + escaparHtml(linha) + '</span></li>';
+            }).join("") + '</ol>'
+          : '') +
         '<p class="unit">' + fmt(i.preco) + ' cada</p>' +
         '<button type="button" class="remover-item" data-remover="' + i.id + '">remover</button></div>' +
         '<div class="qtd">' +
@@ -1459,7 +1656,11 @@ body.travado{overflow:hidden}
       loja: LOJA.nome,
       txid: pedidoAtual.txid,
       itens: itens().map(function(i){
-        return {id:i.id, nome:i.nome, quantidade:i.qtd, precoUnitario:i.preco, subtotal:+(i.preco*i.qtd).toFixed(2)};
+        const item = {id:i.id, nome:i.nome, quantidade:i.qtd, precoUnitario:i.preco, subtotal:+(i.preco*i.qtd).toFixed(2)};
+        if (i.composicao && i.composicao.length) {
+          item.composicao = i.composicao.map(function(linha, idx){ return (idx + 1) + ". " + linha; });
+        }
+        return item;
       }),
       subtotal: +subtotal().toFixed(2),
       taxaEntrega: +taxaEntrega().toFixed(2),
@@ -1502,6 +1703,9 @@ body.travado{overflow:hidden}
       ];
       pedido.itens.forEach(function(i){
         linhas.push("• " + i.quantidade + "x " + i.nome + " — " + fmt(i.subtotal));
+        if (i.composicao && i.composicao.length) {
+          i.composicao.forEach(function(linha){ linhas.push("   " + linha); });
+        }
       });
       linhas.push("");
       linhas.push("Entrega: " + (pedido.taxaEntrega === 0 ? "grátis" : fmt(pedido.taxaEntrega)));
@@ -1518,6 +1722,394 @@ body.travado{overflow:hidden}
     fecharCarrinho();
     setTimeout(function(){ mostrarPasso("passo-itens", 'Seu <span>pedido</span>'); }, 450);
   });
+
+  /* ============================================================
+     MONTADOR DE BURGER — monte camada por camada
+     ============================================================ */
+  /* MONTADOR-LOGICA-INICIO */
+  const MONTADOR_BASE = 20; /* pão brioche + blend 180g + maionese defumada */
+  const MONTADOR_COMBO = 12; /* batata rústica + refrigerante lata */
+  const MONTADOR_LIMITE_UPSELL = 7; /* extras a partir dos quais oferece o combo */
+  const MONTADOR_INGREDIENTES = [
+    {id:"blend-extra", nome:"Blend extra 180g", desc:"outro disco selado na brasa", preco:14, max:2, camada:"camada-blend", rotulo:"Blend extra 180g na brasa"},
+    {id:"cheddar", nome:"Cheddar inglês", desc:"derretendo por cima do blend", preco:6, max:3, camada:"camada-queijo", rotulo:"Cheddar inglês derretido"},
+    {id:"fondue", nome:"Fondue de queijos", desc:"a cascata do Queijo Derretido", preco:9, max:2, camada:"camada-fondue", rotulo:"Fondue de queijos da casa"},
+    {id:"bacon", nome:"Bacon artesanal", desc:"crocante, defumado na casa", preco:8, max:3, camada:"camada-bacon", rotulo:"Bacon artesanal crocante"},
+    {id:"ovo", nome:"Ovo caipira", desc:"gema mole, do jeito certo", preco:5, max:2, camada:"camada-ovo", rotulo:"Ovo caipira de gema mole"},
+    {id:"onion-rings", nome:"Onion rings", desc:"anéis dourados e crocantes", preco:7, max:2, camada:"camada-onion", rotulo:"Onion rings crocantes"},
+    {id:"cebola-caramelizada", nome:"Cebola caramelizada", desc:"no açúcar mascavo, devagar", preco:4, max:2, camada:"camada-cebola", rotulo:"Cebola caramelizada"},
+    {id:"salada", nome:"Alface e tomate", desc:"fresquinhos pra equilibrar", preco:3, max:2, camada:"camada-salada", rotulo:"Alface americana e tomate"},
+    {id:"picles", nome:"Picles da casa", desc:"acidez que corta a gordura", preco:3, max:2, camada:"camada-picles", rotulo:"Picles da casa"},
+    {id:"barbecue", nome:"Barbecue defumado", desc:"molho escuro, toque de fumaça", preco:3, max:2, camada:"camada-molho camada-barbecue", rotulo:"Barbecue defumado"},
+    {id:"maionese-extra", nome:"Maionese defumada extra", desc:"a receita secreta, dose dupla", preco:3, max:2, camada:"camada-molho", rotulo:"Maionese defumada extra"}
+  ];
+  function montadorTotalExtras(estado){
+    return MONTADOR_INGREDIENTES.reduce(function(s,ing){ return s + (estado[ing.id] || 0); }, 0);
+  }
+  function montadorPreco(estado, combo){
+    const extras = MONTADOR_INGREDIENTES.reduce(function(s,ing){ return s + (estado[ing.id] || 0) * ing.preco; }, 0);
+    return MONTADOR_BASE + extras + (combo ? MONTADOR_COMBO : 0);
+  }
+  /* ordem de empilhamento de baixo pra cima (como sai da chapa) */
+  function montadorCamadas(estado){
+    const camadas = [
+      {classe:"camada-pao-base", rotulo:"Pão brioche da casa (base)"},
+      {classe:"camada-molho", rotulo:"Maionese defumada"},
+      {classe:"camada-blend", rotulo:"Blend 180g na brasa"}
+    ];
+    const porId = {};
+    MONTADOR_INGREDIENTES.forEach(function(ing){ porId[ing.id] = ing; });
+    function repetir(id){
+      const ing = porId[id];
+      for (let i = 0; i < (estado[id] || 0); i++) camadas.push({classe:ing.camada, rotulo:ing.rotulo});
+    }
+    /* queijo cola em cada blend: intercala blend extra + cheddar */
+    const blendsExtras = estado["blend-extra"] || 0;
+    let cheddars = estado["cheddar"] || 0;
+    if (cheddars > 0) { camadas.push({classe:porId["cheddar"].camada, rotulo:porId["cheddar"].rotulo}); cheddars--; }
+    for (let i = 0; i < blendsExtras; i++){
+      camadas.push({classe:porId["blend-extra"].camada, rotulo:porId["blend-extra"].rotulo});
+      if (cheddars > 0) { camadas.push({classe:porId["cheddar"].camada, rotulo:porId["cheddar"].rotulo}); cheddars--; }
+    }
+    while (cheddars > 0) { camadas.push({classe:porId["cheddar"].camada, rotulo:porId["cheddar"].rotulo}); cheddars--; }
+    ["fondue","bacon","ovo","onion-rings","cebola-caramelizada","picles","salada","barbecue","maionese-extra"].forEach(repetir);
+    camadas.push({classe:"camada-pao-topo", rotulo:"Pão brioche da casa (topo)"});
+    return camadas;
+  }
+  function montadorComposicao(estado, combo){
+    const linhas = montadorCamadas(estado).map(function(c){ return c.rotulo; });
+    if (combo) linhas.push("Combo do Monstro: batata rústica + refrigerante lata");
+    return linhas;
+  }
+  function montadorNomeSugerido(estado){
+    const total = montadorTotalExtras(estado);
+    if (total >= 10) return "Arranha-Céu da Brasa";
+    if ((estado["bacon"] || 0) >= 2 && (estado["blend-extra"] || 0) >= 1) return "Monstro da Brasa";
+    if ((estado["cheddar"] || 0) + (estado["fondue"] || 0) >= 3) return "Avalanche de Queijo";
+    if ((estado["blend-extra"] || 0) >= 2) return "Triplo Impacto";
+    if ((estado["blend-extra"] || 0) >= 1) return "Duplo Impacto";
+    if ((estado["ovo"] || 0) >= 1 && (estado["bacon"] || 0) >= 1) return "X-Tudo da Baixada";
+    if ((estado["onion-rings"] || 0) >= 1) return "Torre Crocante";
+    if ((estado["fondue"] || 0) >= 1) return "Banho de Queijo";
+    if (total === 0) return "Brasa Puro e Simples";
+    return "Meu Brasa Autoral";
+  }
+  /* MONTADOR-LOGICA-FIM */
+
+  const montadorEstado = {"cheddar":1, "salada":1};
+  let montadorCombo = false;
+  let montadorUpsellRecusado = false;
+  const reduzMovimentoMontador = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function montadorNomeAtual(){
+    const digitado = $("#montador-nome").value.trim();
+    return digitado || montadorNomeSugerido(montadorEstado);
+  }
+
+  function renderizarIngredientes(){
+    $("#lista-ingredientes").innerHTML = MONTADOR_INGREDIENTES.map(function(ing){
+      const qtd = montadorEstado[ing.id] || 0;
+      return '<div class="ingrediente' + (qtd > 0 ? " ativo" : "") + '">' +
+        '<div class="info"><b>' + ing.nome + '</b><span>' + ing.desc + '</span></div>' +
+        '<span class="preco-ing">+ ' + fmt(ing.preco) + '</span>' +
+        '<div class="stepper">' +
+          '<button type="button" data-montador-menos="' + ing.id + '" aria-label="Tirar ' + ing.nome + '"' + (qtd === 0 ? " disabled" : "") + '>−</button>' +
+          '<span class="n" aria-label="Quantidade de ' + ing.nome + '">' + qtd + '</span>' +
+          '<button type="button" data-montador-mais="' + ing.id + '" aria-label="Adicionar ' + ing.nome + '"' + (qtd >= ing.max ? " disabled" : "") + '>+</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  function renderizarPilha(camadaNova){
+    const pilha = $("#pilha-burger");
+    const camadas = montadorCamadas(montadorEstado);
+    /* DOM de cima pra baixo: topo do pão primeiro */
+    pilha.innerHTML = camadas.slice().reverse().map(function(c){
+      return '<div class="camada ' + c.classe + '" aria-hidden="true"></div>';
+    }).join("");
+    pilha.setAttribute("aria-label", "Seu burger com " + camadas.length + " camadas: " +
+      camadas.map(function(c){ return c.rotulo; }).join(", "));
+    if (!reduzMovimentoMontador && camadaNova) {
+      const el = pilha.children[camadaNova.indice];
+      if (el && el.animate) {
+        el.animate([
+          {transform:"translateY(-90px) scaleY(1.06)", opacity:0},
+          {transform:"translateY(0) scaleY(.82)", opacity:1, offset:.62},
+          {transform:"translateY(0) scaleY(1.05)", offset:.82},
+          {transform:"translateY(0) scaleY(1)"}
+        ], {duration:560, easing:"cubic-bezier(.22,1.2,.36,1)"});
+      }
+      pilha.animate([
+        {transform:"translateY(0)"},{transform:"translateY(3px)"},{transform:"translateY(0)"}
+      ], {duration:420, easing:"ease-out"});
+    }
+  }
+
+  function atualizarMontador(camadaNova){
+    renderizarIngredientes();
+    renderizarPilha(camadaNova);
+    const precoEl = $("#montador-preco");
+    precoEl.textContent = fmt(montadorPreco(montadorEstado, montadorCombo));
+    if (!reduzMovimentoMontador && precoEl.animate) {
+      precoEl.animate([{transform:"scale(1.18)"},{transform:"scale(1)"}], {duration:320, easing:"cubic-bezier(.22,1.4,.36,1)"});
+    }
+    $("#montador-nome-exibido").textContent = montadorNomeAtual();
+    const extras = montadorTotalExtras(montadorEstado);
+    if (extras < MONTADOR_LIMITE_UPSELL) montadorUpsellRecusado = false;
+    $("#montador-upsell").hidden = montadorCombo || montadorUpsellRecusado || extras < MONTADOR_LIMITE_UPSELL;
+    $("#montador-adicionar").textContent = "Adicionar ao pedido · " + fmt(montadorPreco(montadorEstado, montadorCombo));
+  }
+
+  $("#lista-ingredientes").addEventListener("click", function(e){
+    const btn = e.target.closest("[data-montador-mais],[data-montador-menos]");
+    if (!btn || btn.disabled) return;
+    const id = btn.dataset.montadorMais || btn.dataset.montadorMenos;
+    const ing = MONTADOR_INGREDIENTES.filter(function(i){ return i.id === id; })[0];
+    const atual = montadorEstado[id] || 0;
+    if (btn.dataset.montadorMais && atual < ing.max) montadorEstado[id] = atual + 1;
+    if (btn.dataset.montadorMenos && atual > 0) montadorEstado[id] = atual - 1;
+    /* índice visual (de cima) da camada recém-adicionada: primeira ocorrência da classe */
+    let camadaNova = null;
+    if (btn.dataset.montadorMais) {
+      const camadas = montadorCamadas(montadorEstado).slice().reverse();
+      for (let i = 0; i < camadas.length; i++){
+        if (camadas[i].classe === ing.camada) { camadaNova = {indice:i}; break; }
+      }
+    }
+    atualizarMontador(camadaNova);
+  });
+
+  $("#montador-nome").addEventListener("input", function(){
+    $("#montador-nome-exibido").textContent = montadorNomeAtual();
+  });
+
+  $("#upsell-aceitar").addEventListener("click", function(){
+    montadorCombo = true;
+    atualizarMontador(null);
+    mostrarToast("Combo do Monstro ativado 🍟");
+  });
+  $("#upsell-recusar").addEventListener("click", function(){
+    montadorUpsellRecusado = true;
+    atualizarMontador(null);
+  });
+
+  $("#montador-adicionar").addEventListener("click", function(){
+    const nome = montadorNomeAtual();
+    const id = "montado-" + Date.now().toString(36);
+    carrinho[id] = {
+      id: id,
+      nome: "Burger montado: " + nome + (montadorCombo ? " (Combo do Monstro)" : ""),
+      preco: montadorPreco(montadorEstado, montadorCombo),
+      qtd: 1,
+      composicao: montadorComposicao(montadorEstado, montadorCombo)
+    };
+    pedidoAtual = null;
+    renderizar();
+    mostrarToast(nome + " entrou no pedido ✓");
+    const badge = $("#badge-carrinho");
+    badge.animate([{transform:"scale(1.55)"},{transform:"scale(1)"}], {duration:380, easing:"cubic-bezier(.22,1.4,.36,1)"});
+  });
+
+  /* ---------- foto compartilhável (stories 1080x1920) ---------- */
+  function desenharCamadaCanvas(ctx, classe, x, y, w){
+    const grad = function(cores){
+      const g = ctx.createLinearGradient(0, y, 0, y + 60);
+      cores.forEach(function(c, i){ g.addColorStop(i / (cores.length - 1), c); });
+      return g;
+    };
+    const arredondado = function(cx, cy, cw, ch, r){
+      ctx.beginPath();
+      ctx.moveTo(cx + r, cy);
+      ctx.arcTo(cx + cw, cy, cx + cw, cy + ch, r);
+      ctx.arcTo(cx + cw, cy + ch, cx, cy + ch, r);
+      ctx.arcTo(cx, cy + ch, cx, cy, r);
+      ctx.arcTo(cx, cy, cx + cw, cy, r);
+      ctx.closePath(); ctx.fill();
+    };
+    if (classe.indexOf("pao-topo") !== -1){
+      ctx.fillStyle = grad(["#f4b45e","#e08a35","#b96a24"]);
+      ctx.beginPath();
+      ctx.moveTo(x + w * .04, y + 150);
+      ctx.bezierCurveTo(x + w * .06, y + 30, x + w * .3, y, x + w * .5, y);
+      ctx.bezierCurveTo(x + w * .7, y, x + w * .94, y + 30, x + w * .96, y + 150);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#ffe9bd";
+      [[.24,.42],[.4,.26],[.56,.36],[.7,.24],[.82,.46],[.33,.62],[.64,.6]].forEach(function(p){
+        ctx.beginPath(); ctx.ellipse(x + w * p[0], y + 150 * p[1], 15, 8, .4, 0, Math.PI * 2); ctx.fill();
+      });
+      return 150;
+    }
+    if (classe.indexOf("pao-base") !== -1){ ctx.fillStyle = grad(["#f0d9ae","#e3ac63","#c07c33"]); arredondado(x + w * .03, y, w * .94, 74, 34); return 74; }
+    if (classe.indexOf("blend") !== -1){ ctx.fillStyle = grad(["#7a4326","#5a2d17","#3d1d0e"]); arredondado(x, y, w, 66, 32); return 66; }
+    if (classe.indexOf("queijo") !== -1 || classe.indexOf("fondue") !== -1){
+      ctx.fillStyle = grad(classe.indexOf("fondue") !== -1 ? ["#ffe08a","#ffb52e","#f59a12"] : ["#ffc63d","#ff9d1c","#f07f0a"]);
+      arredondado(x - w * .02, y, w * 1.04, 34, 14);
+      [.1,.3,.52,.74,.92].forEach(function(p, i){
+        const h = 34 + (i % 3) * 22;
+        arredondado(x + w * p - 13, y + 20, 26, h, 13);
+      });
+      return 52;
+    }
+    if (classe.indexOf("bacon") !== -1){
+      for (let i = 0; i < 5; i++){
+        ctx.fillStyle = i % 2 ? "#e88a72" : "#a83226";
+        arredondado(x + (w / 5) * i, y + (i % 2) * 5, w / 5 + 4, 40, 12);
+      }
+      return 46;
+    }
+    if (classe.indexOf("ovo") !== -1){
+      ctx.fillStyle = "#fff8ec";
+      ctx.beginPath(); ctx.ellipse(x + w / 2, y + 30, w * .44, 32, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = grad(["#ffc63d","#f59a12"]);
+      ctx.beginPath(); ctx.arc(x + w / 2, y + 30, 34, 0, Math.PI * 2); ctx.fill();
+      return 62;
+    }
+    if (classe.indexOf("onion") !== -1){
+      ctx.lineWidth = 17;
+      [.18,.4,.62,.84].forEach(function(p){
+        ctx.strokeStyle = "#e8a33d";
+        ctx.beginPath(); ctx.arc(x + w * p, y + 28, 27, 0, Math.PI * 2); ctx.stroke();
+      });
+      return 58;
+    }
+    if (classe.indexOf("cebola") !== -1){
+      for (let i = 0; i < 14; i++){
+        ctx.fillStyle = i % 2 ? "#d68a34" : "#96541a";
+        arredondado(x + w * .04 + (w * .92 / 14) * i, y + (i % 3) * 4, w * .92 / 14 - 3, 36, 8);
+      }
+      return 42;
+    }
+    if (classe.indexOf("salada") !== -1){
+      ctx.fillStyle = grad(["#8fce4e","#5da332"]);
+      ctx.beginPath();
+      const passos = 14;
+      ctx.moveTo(x - w * .02, y + 22);
+      for (let i = 1; i <= passos; i++){
+        ctx.lineTo(x - w * .02 + (w * 1.04 / passos) * i, y + (i % 2 ? 44 : 8));
+      }
+      ctx.lineTo(x + w * 1.02, y + 30);
+      for (let i = passos; i >= 0; i--){
+        ctx.lineTo(x - w * .02 + (w * 1.04 / passos) * i, y + (i % 2 ? 34 : 56));
+      }
+      ctx.closePath(); ctx.fill();
+      return 56;
+    }
+    if (classe.indexOf("picles") !== -1){
+      [.2,.5,.8].forEach(function(p){
+        ctx.fillStyle = "#9dbb4a";
+        ctx.beginPath(); ctx.ellipse(x + w * p, y + 18, 58, 19, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#b7d16a";
+        ctx.beginPath(); ctx.ellipse(x + w * p, y + 16, 42, 12, 0, 0, Math.PI * 2); ctx.fill();
+      });
+      return 38;
+    }
+    /* molhos */
+    ctx.fillStyle = classe.indexOf("barbecue") !== -1 ? grad(["#8a4a22","#5f2d12"]) : grad(["#fff3d9","#f3d9a4"]);
+    arredondado(x, y, w, 26, 12);
+    [.14,.38,.62,.86].forEach(function(p, i){ arredondado(x + w * p - 11, y + 16, 22, 26 + (i % 2) * 18, 11); });
+    return 46;
+  }
+
+  function gerarFotoBurger(){
+    const W = 1080, H = 1920;
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const fundo = ctx.createLinearGradient(0, 0, 0, H);
+    fundo.addColorStop(0, "#241710"); fundo.addColorStop(.55, "#150e08"); fundo.addColorStop(1, "#120d09");
+    ctx.fillStyle = fundo; ctx.fillRect(0, 0, W, H);
+    const brilho = ctx.createRadialGradient(W/2, 760, 60, W/2, 760, 640);
+    brilho.addColorStop(0, "rgba(255,138,42,.4)"); brilho.addColorStop(1, "rgba(255,138,42,0)");
+    ctx.fillStyle = brilho; ctx.fillRect(0, 0, W, H);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffb347";
+    ctx.font = "800 40px Archivo, sans-serif";
+    ctx.fillText("B R A S A  &  P Ã O", W/2, 150);
+    ctx.fillStyle = "#f3e9d7";
+    ctx.font = "92px Anton, sans-serif";
+    const nome = montadorNomeAtual().toUpperCase();
+    const palavras = nome.split(" ");
+    const linhasNome = [];
+    let linhaAtual = "";
+    palavras.forEach(function(p){
+      if ((linhaAtual + " " + p).trim().length > 16 && linhaAtual) { linhasNome.push(linhaAtual); linhaAtual = p; }
+      else linhaAtual = (linhaAtual + " " + p).trim();
+    });
+    if (linhaAtual) linhasNome.push(linhaAtual);
+    linhasNome.slice(0, 3).forEach(function(l, i){ ctx.fillText(l, W/2, 268 + i * 100); });
+    ctx.fillStyle = "#ffb347";
+    ctx.font = "italic 52px 'Instrument Serif', serif";
+    ctx.fillText("montado por mim, selado na brasa", W/2, 268 + Math.min(linhasNome.length, 3) * 100 + 16);
+
+    const camadas = montadorCamadas(montadorEstado);
+    const largura = 760, x = (W - largura) / 2;
+    /* mede a altura total desenhando numa passada de cálculo */
+    const alturas = { "camada-pao-topo":150, "camada-pao-base":74, "camada-blend":66, "camada-queijo":52,
+      "camada-fondue":52, "camada-bacon":46, "camada-ovo":62, "camada-onion":58, "camada-cebola":42,
+      "camada-salada":56, "camada-picles":38, "camada-molho":46 };
+    function alturaDe(classe){
+      for (const k in alturas) if (classe.indexOf(k) !== -1) return alturas[k];
+      return 46;
+    }
+    const alturaTotal = camadas.reduce(function(s,c){ return s + alturaDe(c.classe) - 12; }, 0);
+    let y = Math.min(1420, 620 + Math.max(0, (760 - alturaTotal) / 2));
+    const topoPilha = y;
+    camadas.slice().reverse().forEach(function(c){
+      y += desenharCamadaCanvas(ctx, c.classe, x, y, largura) - 12;
+    });
+    /* prato */
+    ctx.fillStyle = "#2a1c10";
+    ctx.beginPath(); ctx.ellipse(W/2, y + 44, 440, 46, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,179,71,.25)";
+    ctx.beginPath(); ctx.ellipse(W/2, y + 36, 400, 34, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#f3e9d7";
+    ctx.font = "76px Anton, sans-serif";
+    ctx.fillText(fmt(montadorPreco(montadorEstado, montadorCombo)), W/2, Math.max(y + 190, 1600));
+    ctx.fillStyle = "rgba(243,233,215,.72)";
+    ctx.font = "600 38px Archivo, sans-serif";
+    ctx.fillText(camadas.length + " camadas de respeito" + (montadorCombo ? " + Combo do Monstro" : ""), W/2, Math.max(y + 256, 1666));
+    ctx.fillStyle = "#ffb347";
+    ctx.font = "800 40px Archivo, sans-serif";
+    ctx.fillText("zacode-tech.github.io/brasa-e-pao", W/2, 1820);
+    return canvas;
+  }
+
+  $("#montador-foto").addEventListener("click", function(){
+    const btn = $("#montador-foto");
+    const textoOriginal = btn.innerHTML;
+    btn.disabled = true;
+    const finalizar = function(blob){
+      btn.disabled = false;
+      btn.innerHTML = textoOriginal;
+      if (!blob) { mostrarToast("Não consegui gerar a foto 😕"); return; }
+      const arquivo = new File([blob], "meu-burger-brasa-e-pao.png", {type:"image/png"});
+      if (navigator.canShare && navigator.canShare({files:[arquivo]})) {
+        navigator.share({files:[arquivo], title:"Meu burger na Brasa & Pão", text:"Montei esse burger camada por camada na Brasa & Pão 🔥"})
+          .catch(function(){ baixarFoto(blob); });
+      } else {
+        baixarFoto(blob);
+      }
+    };
+    const baixarFoto = function(blob){
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "meu-burger-brasa-e-pao.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      mostrarToast("Foto salva! Posta nos stories 📸");
+    };
+    try {
+      const canvas = gerarFotoBurger();
+      if (canvas.toBlob) canvas.toBlob(finalizar, "image/png");
+      else finalizar(null);
+    } catch(err) {
+      finalizar(null);
+    }
+  });
+
+  atualizarMontador(null);
 
   renderizar();
 })();
