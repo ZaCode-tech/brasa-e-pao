@@ -378,63 +378,40 @@ section{padding:clamp(72px,10vw,130px) var(--pad-x);position:relative}
   display:flex;flex-direction:column;align-items:center;
   filter:drop-shadow(0 26px 26px rgba(0,0,0,.55));
 }
-.camada{position:relative;width:100%;flex:none;margin-top:-7px}
+/* camadas fotográficas reais: cada camada é uma faixa de foto com máscara elíptica suave */
+.camada{
+  position:relative;width:var(--w,100%);height:var(--h,34px);flex:none;margin-top:-9px;
+  border-radius:50% 50% 50% 50%/62% 62% 46% 46%;
+  overflow:hidden;isolation:isolate;background:#2a1a0e;
+  -webkit-mask-image:radial-gradient(ellipse 74% 108% at 50% 50%,#000 64%,rgba(0,0,0,.85) 82%,transparent 99%);
+          mask-image:radial-gradient(ellipse 74% 108% at 50% 50%,#000 64%,rgba(0,0,0,.85) 82%,transparent 99%);
+  filter:drop-shadow(0 7px 7px rgba(0,0,0,.5));
+}
 .camada:first-child{margin-top:0}
-.camada-pao-topo{height:86px;width:96%;border-radius:170px 170px 26px 26px/120px 120px 22px 22px;
-  background:
-    radial-gradient(ellipse 9px 5px at 22% 34%,#ffe9bd 98%,transparent),radial-gradient(ellipse 9px 5px at 38% 20%,#ffe9bd 98%,transparent),
-    radial-gradient(ellipse 9px 5px at 55% 30%,#ffe9bd 98%,transparent),radial-gradient(ellipse 9px 5px at 70% 18%,#ffe9bd 98%,transparent),
-    radial-gradient(ellipse 9px 5px at 82% 38%,#ffe9bd 98%,transparent),radial-gradient(ellipse 9px 5px at 30% 52%,#f7d492 98%,transparent),
-    radial-gradient(ellipse 9px 5px at 64% 50%,#f7d492 98%,transparent),
-    linear-gradient(180deg,#f4b45e 0%,#e08a35 55%,#b96a24 100%);
-  box-shadow:inset 0 -14px 22px rgba(120,58,8,.45),inset 0 12px 18px rgba(255,255,255,.35);z-index:30}
-.camada-pao-base{height:44px;width:94%;border-radius:16px 16px 60px 60px/14px 14px 44px 44px;
-  background:linear-gradient(180deg,#f0d9ae 0%,#e3ac63 38%,#c07c33 100%);
-  box-shadow:inset 0 8px 12px rgba(255,255,255,.4),inset 0 -10px 16px rgba(120,58,8,.4)}
-.camada-blend{height:40px;width:100%;border-radius:22px;
-  background:
-    radial-gradient(circle 3px at 14% 40%,rgba(0,0,0,.5) 98%,transparent),radial-gradient(circle 4px at 34% 62%,rgba(0,0,0,.45) 98%,transparent),
-    radial-gradient(circle 3px at 58% 34%,rgba(255,180,110,.35) 98%,transparent),radial-gradient(circle 4px at 78% 58%,rgba(0,0,0,.5) 98%,transparent),
-    radial-gradient(circle 3px at 90% 40%,rgba(255,180,110,.3) 98%,transparent),
-    linear-gradient(180deg,#7a4326 0%,#5a2d17 45%,#3d1d0e 100%);
-  box-shadow:inset 0 6px 10px rgba(255,190,130,.28),inset 0 -9px 14px rgba(0,0,0,.55)}
-.camada-queijo{height:30px;width:104%;margin-inline:-2%;
-  background:linear-gradient(180deg,#ffc63d,#ff9d1c 70%,#f07f0a);
-  clip-path:polygon(0 0,100% 0,100% 38%,94% 38%,92% 96%,87% 44%,76% 44%,73% 78%,68% 40%,54% 40%,51% 100%,45% 42%,32% 42%,29% 72%,24% 40%,12% 40%,9% 88%,5% 42%,0 42%);
-  filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
-.camada-fondue{height:34px;width:106%;margin-inline:-3%;
-  background:linear-gradient(180deg,#ffe08a,#ffb52e 65%,#f59a12);
-  clip-path:polygon(0 0,100% 0,100% 34%,96% 34%,94% 100%,89% 40%,79% 40%,76% 84%,71% 38%,58% 38%,55% 100%,49% 40%,37% 40%,34% 78%,29% 38%,16% 38%,13% 96%,8% 40%,0 40%);
-  filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
-.camada-bacon{height:26px;width:102%;margin-inline:-1%;border-radius:8px;
-  background:repeating-linear-gradient(96deg,#a83226 0 26px,#e88a72 26px 34px,#8e271c 34px 58px,#f0b09a 58px 65px);
-  box-shadow:inset 0 5px 7px rgba(255,255,255,.22),inset 0 -6px 9px rgba(0,0,0,.4);transform:rotate(-1deg)}
-.camada-ovo{height:34px;width:92%;border-radius:50% 46% 52% 48%/70% 64% 60% 66%;
-  background:radial-gradient(circle 21px at 50% 52%,#ffb52e 0 62%,#f59a12 78%,transparent 80%),radial-gradient(ellipse 52% 88% at 50% 50%,#fff8ec 0 78%,#f3e2c2 100%);
-  box-shadow:inset 0 -6px 10px rgba(160,110,40,.35)}
-.camada-onion{height:32px;width:96%;
-  background:
-    radial-gradient(circle 17px at 16% 50%,transparent 55%,#e8a33d 58% 78%,#b96f1c 96%,transparent),
-    radial-gradient(circle 19px at 38% 50%,transparent 55%,#f0b04a 58% 78%,#c07c24 96%,transparent),
-    radial-gradient(circle 17px at 60% 50%,transparent 55%,#e8a33d 58% 78%,#b96f1c 96%,transparent),
-    radial-gradient(circle 19px at 82% 50%,transparent 55%,#f0b04a 58% 78%,#c07c24 96%,transparent);
-  filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
-.camada-cebola{height:24px;width:94%;border-radius:12px;
-  background:repeating-linear-gradient(88deg,rgba(214,138,52,.95) 0 7px,rgba(150,84,26,.95) 7px 11px,rgba(240,180,90,.9) 11px 16px);
-  box-shadow:inset 0 -7px 10px rgba(90,45,5,.5)}
-.camada-salada{height:30px;width:106%;margin-inline:-3%;
-  background:linear-gradient(180deg,#8fce4e,#5da332 75%);
-  clip-path:polygon(0 18%,6% 42%,12% 14%,20% 46%,28% 16%,36% 48%,44% 18%,52% 50%,60% 16%,68% 48%,76% 18%,84% 46%,92% 16%,100% 40%,100% 66%,92% 88%,84% 64%,76% 92%,68% 66%,60% 94%,52% 68%,44% 92%,36% 66%,28% 90%,20% 64%,12% 88%,6% 62%,0 80%)}
-.camada-tomate{height:22px;width:90%;border-radius:12px;
-  background:radial-gradient(ellipse 30% 90% at 28% 50%,rgba(255,170,140,.75),transparent 70%),radial-gradient(ellipse 30% 90% at 72% 50%,rgba(255,170,140,.75),transparent 70%),linear-gradient(180deg,#e8483a,#c22e24);
-  box-shadow:inset 0 5px 8px rgba(255,255,255,.3),inset 0 -6px 9px rgba(90,10,5,.45)}
-.camada-picles{height:20px;width:88%;
-  background:radial-gradient(ellipse 34px 11px at 18% 50%,#9dbb4a 0 62%,#6d8a2e 82%,transparent),radial-gradient(ellipse 34px 11px at 50% 50%,#a8c456 0 62%,#749233 82%,transparent),radial-gradient(ellipse 34px 11px at 82% 50%,#9dbb4a 0 62%,#6d8a2e 82%,transparent)}
-.camada-molho{height:24px;width:100%;
-  background:linear-gradient(180deg,#fff3d9,#f3d9a4);
-  clip-path:polygon(0 0,100% 0,100% 36%,93% 36%,91% 88%,86% 40%,74% 40%,71% 70%,66% 38%,52% 38%,49% 94%,44% 40%,31% 40%,28% 66%,23% 38%,11% 38%,8% 80%,4% 40%,0 40%);
-  filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
-.camada-barbecue{background:linear-gradient(180deg,#8a4a22,#5f2d12)}
+.camada img{
+  width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);
+  transform:scale(var(--zoom,1.25));transform-origin:var(--pos,50% 50%);
+  filter:saturate(1.12) contrast(1.05);
+}
+.camada::after{ /* sombra de contato entre camadas + brilho no topo */
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,235,200,.14),transparent 34%,transparent 62%,rgba(0,0,0,.42));
+}
+.camada .foto2{position:absolute;left:3%;right:3%;bottom:-4px;height:62%;z-index:1;
+  -webkit-mask-image:radial-gradient(ellipse 72% 110% at 50% 50%,#000 60%,transparent 98%);
+          mask-image:radial-gradient(ellipse 72% 110% at 50% 50%,#000 60%,transparent 98%);}
+.camada-pao-topo{--h:98px;--w:97%;border-radius:50% 50% 46% 46%/88% 88% 34% 34%;z-index:40}
+.camada-pao-base{--h:54px;--w:95%;border-radius:42% 42% 50% 50%/36% 36% 78% 78%}
+.camada-blend{--h:44px;--w:101%}
+.camada-queijo{--h:32px;--w:105%}
+.camada-fondue{--h:38px;--w:107%}
+.camada-bacon{--h:34px;--w:103%}
+.camada-ovo{--h:42px;--w:95%}
+.camada-onion{--h:40px;--w:98%}
+.camada-cebola{--h:29px;--w:96%}
+.camada-salada{--h:40px;--w:107%}
+.camada-picles{--h:29px;--w:94%}
+.camada-molho{--h:27px;--w:102%}
 .prato{width:min(400px,94%);height:34px;margin:2px auto 0;border-radius:50%;
   background:radial-gradient(ellipse 50% 100% at 50% 32%,#4a3421 0 55%,#2a1c10 78%,#180f08);
   box-shadow:0 22px 34px rgba(0,0,0,.6),inset 0 3px 6px rgba(255,255,255,.14)}
@@ -838,7 +815,7 @@ footer{
   </div>
 </section>
 
-<!-- ============ MONTADOR DE BURGER ============ -->
+<!-- ============ MONTADOR DE BURGER (camadas fotográficas reais v2) ============ -->
 <section class="montador" id="montador">
   <div class="miolo">
     <div class="cabeca reveal">
@@ -1820,28 +1797,61 @@ body.travado{overflow:hidden}
     }).join("");
   }
 
+  /* fotos reais de cada camada (Unsplash/Wikimedia), foco+zoom do recorte */
+  const U = function(id){ return "https://images.unsplash.com/photo-" + id + "?q=80&w=900&auto=format&fit=crop"; };
+  const MONTADOR_FOTOS = {
+    "camada-pao-topo": {u:U("1568901346375-23c9450c58cd"), pos:"50% 25%", zoom:1.95},
+    "camada-pao-base": {u:U("1568901346375-23c9450c58cd"), pos:"50% 78%", zoom:2.35},
+    "camada-blend":    {u:U("1568901346375-23c9450c58cd"), pos:"50% 52%", zoom:1.95},
+    "camada-queijo":   {u:U("1629403109594-fc0a8541ae26"), pos:"42% 72%", zoom:1.55},
+    "camada-fondue":   {u:U("1586190848861-99aa4a171e90"), pos:"50% 60%", zoom:2.4},
+    "camada-bacon":    {u:U("1528607929212-2636ec44253e"), pos:"60% 40%", zoom:2.05},
+    "camada-ovo":      {u:U("1561560648-02f98f50b3de"), pos:"46% 48%", zoom:2.9},
+    "camada-onion":    {u:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/French_Fries_and_Onion_Rings_01.jpg/960px-French_Fries_and_Onion_Rings_01.jpg", pos:"55% 66%", zoom:3.1},
+    "camada-cebola":   {u:U("1584383010033-29d82105afaf"), pos:"50% 56%", zoom:2.5},
+    "camada-salada":   {u:U("1786042614364-98b9b2abbf2d"), pos:"50% 42%", zoom:1.25,
+                        u2:U("1728155734335-f262972ed44f"), pos2:"86% 86%", zoom2:2.4},
+    "camada-picles":   {u:"https://upload.wikimedia.org/wikipedia/commons/3/39/Pickled_Cucumber_Slices_-_Flickr_-_scubadive67.jpg", pos:"50% 52%", zoom:1.35},
+    "camada-molho":    {u:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/French_Fries_and_Onion_Rings_01.jpg/960px-French_Fries_and_Onion_Rings_01.jpg", pos:"42% 20%", zoom:4.6},
+    "camada-barbecue": {u:U("1694345598429-00511c301452"), pos:"50% 64%", zoom:2.6}
+  };
+  function fotoDaCamada(classe){
+    if (classe.indexOf("barbecue") !== -1) return MONTADOR_FOTOS["camada-barbecue"];
+    for (const k in MONTADOR_FOTOS) if (classe.indexOf(k) !== -1) return MONTADOR_FOTOS[k];
+    return MONTADOR_FOTOS["camada-blend"];
+  }
+  function camadaHTML(c, z){
+    const f = fotoDaCamada(c.classe);
+    let h = '<div class="camada ' + c.classe + '" aria-hidden="true" style="z-index:' + z +
+      ';--pos:' + f.pos + ';--zoom:' + f.zoom + '">' +
+      '<img src="' + f.u + '" alt="" loading="lazy" decoding="async">';
+    if (f.u2) h += '<img class="foto2" src="' + f.u2 + '" alt="" loading="lazy" decoding="async" style="--pos:' + f.pos2 + ';--zoom:' + f.zoom2 + ';object-position:' + f.pos2 + '">';
+    return h + '</div>';
+  }
+
   function renderizarPilha(camadaNova){
     const pilha = $("#pilha-burger");
     const camadas = montadorCamadas(montadorEstado);
     /* DOM de cima pra baixo: topo do pão primeiro */
-    pilha.innerHTML = camadas.slice().reverse().map(function(c){
-      return '<div class="camada ' + c.classe + '" aria-hidden="true"></div>';
+    pilha.innerHTML = camadas.slice().reverse().map(function(c, i){
+      return camadaHTML(c, camadas.length - i);
     }).join("");
     pilha.setAttribute("aria-label", "Seu burger com " + camadas.length + " camadas: " +
       camadas.map(function(c){ return c.rotulo; }).join(", "));
     if (!reduzMovimentoMontador && camadaNova) {
       const el = pilha.children[camadaNova.indice];
-      if (el && el.animate) {
+      if (el && window.gsap) {
+        gsap.fromTo(el, {y:-120, opacity:0, scaleY:1.1, rotate:-1.5},
+          {y:0, opacity:1, scaleY:1, rotate:0, duration:.68, ease:"bounce.out"});
+        gsap.fromTo(pilha, {scaleY:.985}, {scaleY:1, duration:.5, delay:.34, ease:"elastic.out(1,.45)", transformOrigin:"50% 100%"});
+      } else if (el && el.animate) {
         el.animate([
-          {transform:"translateY(-90px) scaleY(1.06)", opacity:0},
-          {transform:"translateY(0) scaleY(.82)", opacity:1, offset:.62},
+          {transform:"translateY(-110px) scaleY(1.08)", opacity:0},
+          {transform:"translateY(0) scaleY(.84)", opacity:1, offset:.62},
           {transform:"translateY(0) scaleY(1.05)", offset:.82},
           {transform:"translateY(0) scaleY(1)"}
-        ], {duration:560, easing:"cubic-bezier(.22,1.2,.36,1)"});
+        ], {duration:600, easing:"cubic-bezier(.22,1.2,.36,1)"});
       }
-      pilha.animate([
-        {transform:"translateY(0)"},{transform:"translateY(3px)"},{transform:"translateY(0)"}
-      ], {duration:420, easing:"ease-out"});
     }
   }
 
@@ -1866,6 +1876,18 @@ body.travado{overflow:hidden}
     const id = btn.dataset.montadorMais || btn.dataset.montadorMenos;
     const ing = MONTADOR_INGREDIENTES.filter(function(i){ return i.id === id; })[0];
     const atual = montadorEstado[id] || 0;
+    if (btn.dataset.montadorMenos && atual > 0 && !reduzMovimentoMontador) {
+      /* camada sai deslizando antes de sumir da pilha */
+      const pilhaEl = $("#pilha-burger");
+      const alvo = pilhaEl.querySelector("." + ing.camada.split(" ")[0]);
+      if (alvo && !alvo.dataset.saindo) {
+        alvo.dataset.saindo = "1";
+        const concluir = function(){ montadorEstado[id] = atual - 1; atualizarMontador(null); };
+        if (window.gsap) gsap.to(alvo, {x:130, opacity:0, rotate:3, height:0, marginTop:0, duration:.34, ease:"power2.in", onComplete:concluir});
+        else { alvo.animate([{transform:"translateX(0)",opacity:1},{transform:"translateX(130px)",opacity:0}],{duration:300,easing:"ease-in"}); setTimeout(concluir, 290); }
+        return;
+      }
+    }
     if (btn.dataset.montadorMais && atual < ing.max) montadorEstado[id] = atual + 1;
     if (btn.dataset.montadorMenos && atual > 0) montadorEstado[id] = atual - 1;
     /* índice visual (de cima) da camada recém-adicionada: primeira ocorrência da classe */
@@ -1911,106 +1933,44 @@ body.travado{overflow:hidden}
   });
 
   /* ---------- foto compartilhável (stories 1080x1920) ---------- */
-  function desenharCamadaCanvas(ctx, classe, x, y, w){
-    const grad = function(cores){
-      const g = ctx.createLinearGradient(0, y, 0, y + 60);
-      cores.forEach(function(c, i){ g.addColorStop(i / (cores.length - 1), c); });
-      return g;
-    };
-    const arredondado = function(cx, cy, cw, ch, r){
-      ctx.beginPath();
-      ctx.moveTo(cx + r, cy);
-      ctx.arcTo(cx + cw, cy, cx + cw, cy + ch, r);
-      ctx.arcTo(cx + cw, cy + ch, cx, cy + ch, r);
-      ctx.arcTo(cx, cy + ch, cx, cy, r);
-      ctx.arcTo(cx, cy, cx + cw, cy, r);
-      ctx.closePath(); ctx.fill();
-    };
-    if (classe.indexOf("pao-topo") !== -1){
-      ctx.fillStyle = grad(["#f4b45e","#e08a35","#b96a24"]);
-      ctx.beginPath();
-      ctx.moveTo(x + w * .04, y + 150);
-      ctx.bezierCurveTo(x + w * .06, y + 30, x + w * .3, y, x + w * .5, y);
-      ctx.bezierCurveTo(x + w * .7, y, x + w * .94, y + 30, x + w * .96, y + 150);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#ffe9bd";
-      [[.24,.42],[.4,.26],[.56,.36],[.7,.24],[.82,.46],[.33,.62],[.64,.6]].forEach(function(p){
-        ctx.beginPath(); ctx.ellipse(x + w * p[0], y + 150 * p[1], 15, 8, .4, 0, Math.PI * 2); ctx.fill();
-      });
-      return 150;
-    }
-    if (classe.indexOf("pao-base") !== -1){ ctx.fillStyle = grad(["#f0d9ae","#e3ac63","#c07c33"]); arredondado(x + w * .03, y, w * .94, 74, 34); return 74; }
-    if (classe.indexOf("blend") !== -1){ ctx.fillStyle = grad(["#7a4326","#5a2d17","#3d1d0e"]); arredondado(x, y, w, 66, 32); return 66; }
-    if (classe.indexOf("queijo") !== -1 || classe.indexOf("fondue") !== -1){
-      ctx.fillStyle = grad(classe.indexOf("fondue") !== -1 ? ["#ffe08a","#ffb52e","#f59a12"] : ["#ffc63d","#ff9d1c","#f07f0a"]);
-      arredondado(x - w * .02, y, w * 1.04, 34, 14);
-      [.1,.3,.52,.74,.92].forEach(function(p, i){
-        const h = 34 + (i % 3) * 22;
-        arredondado(x + w * p - 13, y + 20, 26, h, 13);
-      });
-      return 52;
-    }
-    if (classe.indexOf("bacon") !== -1){
-      for (let i = 0; i < 5; i++){
-        ctx.fillStyle = i % 2 ? "#e88a72" : "#a83226";
-        arredondado(x + (w / 5) * i, y + (i % 2) * 5, w / 5 + 4, 40, 12);
-      }
-      return 46;
-    }
-    if (classe.indexOf("ovo") !== -1){
-      ctx.fillStyle = "#fff8ec";
-      ctx.beginPath(); ctx.ellipse(x + w / 2, y + 30, w * .44, 32, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = grad(["#ffc63d","#f59a12"]);
-      ctx.beginPath(); ctx.arc(x + w / 2, y + 30, 34, 0, Math.PI * 2); ctx.fill();
-      return 62;
-    }
-    if (classe.indexOf("onion") !== -1){
-      ctx.lineWidth = 17;
-      [.18,.4,.62,.84].forEach(function(p){
-        ctx.strokeStyle = "#e8a33d";
-        ctx.beginPath(); ctx.arc(x + w * p, y + 28, 27, 0, Math.PI * 2); ctx.stroke();
-      });
-      return 58;
-    }
-    if (classe.indexOf("cebola") !== -1){
-      for (let i = 0; i < 14; i++){
-        ctx.fillStyle = i % 2 ? "#d68a34" : "#96541a";
-        arredondado(x + w * .04 + (w * .92 / 14) * i, y + (i % 3) * 4, w * .92 / 14 - 3, 36, 8);
-      }
-      return 42;
-    }
-    if (classe.indexOf("salada") !== -1){
-      ctx.fillStyle = grad(["#8fce4e","#5da332"]);
-      ctx.beginPath();
-      const passos = 14;
-      ctx.moveTo(x - w * .02, y + 22);
-      for (let i = 1; i <= passos; i++){
-        ctx.lineTo(x - w * .02 + (w * 1.04 / passos) * i, y + (i % 2 ? 44 : 8));
-      }
-      ctx.lineTo(x + w * 1.02, y + 30);
-      for (let i = passos; i >= 0; i--){
-        ctx.lineTo(x - w * .02 + (w * 1.04 / passos) * i, y + (i % 2 ? 34 : 56));
-      }
-      ctx.closePath(); ctx.fill();
-      return 56;
-    }
-    if (classe.indexOf("picles") !== -1){
-      [.2,.5,.8].forEach(function(p){
-        ctx.fillStyle = "#9dbb4a";
-        ctx.beginPath(); ctx.ellipse(x + w * p, y + 18, 58, 19, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#b7d16a";
-        ctx.beginPath(); ctx.ellipse(x + w * p, y + 16, 42, 12, 0, 0, Math.PI * 2); ctx.fill();
-      });
-      return 38;
-    }
-    /* molhos */
-    ctx.fillStyle = classe.indexOf("barbecue") !== -1 ? grad(["#8a4a22","#5f2d12"]) : grad(["#fff3d9","#f3d9a4"]);
-    arredondado(x, y, w, 26, 12);
-    [.14,.38,.62,.86].forEach(function(p, i){ arredondado(x + w * p - 11, y + 16, 22, 26 + (i % 2) * 18, 11); });
-    return 46;
+  const MONTADOR_ALTURAS_CANVAS = { "camada-pao-topo":196, "camada-pao-base":104, "camada-blend":84,
+    "camada-queijo":56, "camada-fondue":66, "camada-bacon":60, "camada-ovo":74, "camada-onion":68,
+    "camada-cebola":50, "camada-salada":70, "camada-picles":50, "camada-molho":46 };
+  function alturaCanvas(classe){
+    for (const k in MONTADOR_ALTURAS_CANVAS) if (classe.indexOf(k) !== -1) return MONTADOR_ALTURAS_CANVAS[k];
+    return 54;
+  }
+  function carregarFoto(url){
+    return new Promise(function(resolve){
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function(){ resolve(img); };
+      img.onerror = function(){ resolve(null); };
+      img.src = url;
+    });
+  }
+  /* desenha a foto da camada recortada numa elipse, com o mesmo foco/zoom da tela */
+  function desenharFotoCamada(ctx, img, f, x, y, w, h, pos, zoom){
+    if (!img) return;
+    const partes = (pos || f.pos).split(" ");
+    const fx = parseFloat(partes[0]) / 100, fy = parseFloat(partes[1]) / 100;
+    const escala = Math.max(w / img.naturalWidth, h / img.naturalHeight) * (zoom || f.zoom);
+    const dw = img.naturalWidth * escala, dh = img.naturalHeight * escala;
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(img, x + w / 2 - fx * dw, y + h / 2 - fy * dh, dw, dh);
+    const sombra = ctx.createLinearGradient(0, y, 0, y + h);
+    sombra.addColorStop(0, "rgba(255,235,200,.13)");
+    sombra.addColorStop(.55, "rgba(0,0,0,0)");
+    sombra.addColorStop(1, "rgba(0,0,0,.45)");
+    ctx.fillStyle = sombra;
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
   }
 
-  function gerarFotoBurger(){
+  async function gerarFotoBurger(){
     const W = 1080, H = 1920;
     const canvas = document.createElement("canvas");
     canvas.width = W; canvas.height = H;
@@ -2018,8 +1978,8 @@ body.travado{overflow:hidden}
     const fundo = ctx.createLinearGradient(0, 0, 0, H);
     fundo.addColorStop(0, "#241710"); fundo.addColorStop(.55, "#150e08"); fundo.addColorStop(1, "#120d09");
     ctx.fillStyle = fundo; ctx.fillRect(0, 0, W, H);
-    const brilho = ctx.createRadialGradient(W/2, 760, 60, W/2, 760, 640);
-    brilho.addColorStop(0, "rgba(255,138,42,.4)"); brilho.addColorStop(1, "rgba(255,138,42,0)");
+    const brilho = ctx.createRadialGradient(W/2, 820, 60, W/2, 820, 660);
+    brilho.addColorStop(0, "rgba(255,138,42,.42)"); brilho.addColorStop(1, "rgba(255,138,42,0)");
     ctx.fillStyle = brilho; ctx.fillRect(0, 0, W, H);
 
     ctx.textAlign = "center";
@@ -2032,9 +1992,9 @@ body.travado{overflow:hidden}
     const palavras = nome.split(" ");
     const linhasNome = [];
     let linhaAtual = "";
-    palavras.forEach(function(p){
-      if ((linhaAtual + " " + p).trim().length > 16 && linhaAtual) { linhasNome.push(linhaAtual); linhaAtual = p; }
-      else linhaAtual = (linhaAtual + " " + p).trim();
+    palavras.forEach(function(pal){
+      if ((linhaAtual + " " + pal).trim().length > 16 && linhaAtual) { linhasNome.push(linhaAtual); linhaAtual = pal; }
+      else linhaAtual = (linhaAtual + " " + pal).trim();
     });
     if (linhaAtual) linhasNome.push(linhaAtual);
     linhasNome.slice(0, 3).forEach(function(l, i){ ctx.fillText(l, W/2, 268 + i * 100); });
@@ -2043,26 +2003,33 @@ body.travado{overflow:hidden}
     ctx.fillText("montado por mim, selado na brasa", W/2, 268 + Math.min(linhasNome.length, 3) * 100 + 16);
 
     const camadas = montadorCamadas(montadorEstado);
-    const largura = 760, x = (W - largura) / 2;
-    /* mede a altura total desenhando numa passada de cálculo */
-    const alturas = { "camada-pao-topo":150, "camada-pao-base":74, "camada-blend":66, "camada-queijo":52,
-      "camada-fondue":52, "camada-bacon":46, "camada-ovo":62, "camada-onion":58, "camada-cebola":42,
-      "camada-salada":56, "camada-picles":38, "camada-molho":46 };
-    function alturaDe(classe){
-      for (const k in alturas) if (classe.indexOf(k) !== -1) return alturas[k];
-      return 46;
-    }
-    const alturaTotal = camadas.reduce(function(s,c){ return s + alturaDe(c.classe) - 12; }, 0);
-    let y = Math.min(1420, 620 + Math.max(0, (760 - alturaTotal) / 2));
-    const topoPilha = y;
+    /* carrega as mesmas fotos das camadas (CORS liberado no Unsplash/Wikimedia) */
+    const urls = {};
+    camadas.forEach(function(c){ const f = fotoDaCamada(c.classe); urls[f.u] = true; if (f.u2) urls[f.u2] = true; });
+    const imgs = {};
+    await Promise.all(Object.keys(urls).map(async function(u){ imgs[u] = await carregarFoto(u); }));
+
+    const largura = 780, x = (W - largura) / 2, sobreposicao = 18;
+    let alturaTotal = camadas.reduce(function(soma, c){ return soma + alturaCanvas(c.classe) - sobreposicao; }, 0);
+    const escalaPilha = Math.min(1, 800 / alturaTotal);
+    alturaTotal *= escalaPilha;
+    let y = Math.max(600, 620 + (800 - alturaTotal) / 2);
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 34; ctx.shadowOffsetY = 16;
     camadas.slice().reverse().forEach(function(c){
-      y += desenharCamadaCanvas(ctx, c.classe, x, y, largura) - 12;
+      const f = fotoDaCamada(c.classe);
+      const h = alturaCanvas(c.classe) * escalaPilha;
+      const recuo = c.classe.indexOf("pao") !== -1 ? 14 : (c.classe.indexOf("fondue") !== -1 || c.classe.indexOf("salada") !== -1 ? -22 : 0);
+      desenharFotoCamada(ctx, imgs[f.u], f, x + recuo, y, largura - recuo * 2, h);
+      if (f.u2) desenharFotoCamada(ctx, imgs[f.u2], f, x + 26, y + h * .42, largura - 52, h * .62, f.pos2, f.zoom2);
+      y += h - sobreposicao * escalaPilha;
     });
+    ctx.restore();
     /* prato */
     ctx.fillStyle = "#2a1c10";
-    ctx.beginPath(); ctx.ellipse(W/2, y + 44, 440, 46, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(W/2, y + 40, 450, 46, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "rgba(255,179,71,.25)";
-    ctx.beginPath(); ctx.ellipse(W/2, y + 36, 400, 34, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(W/2, y + 32, 408, 34, 0, 0, Math.PI * 2); ctx.fill();
 
     ctx.fillStyle = "#f3e9d7";
     ctx.font = "76px Anton, sans-serif";
@@ -2100,15 +2067,17 @@ body.travado{overflow:hidden}
       setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
       mostrarToast("Foto salva! Posta nos stories 📸");
     };
-    try {
-      const canvas = gerarFotoBurger();
+    gerarFotoBurger().then(function(canvas){
       if (canvas.toBlob) canvas.toBlob(finalizar, "image/png");
       else finalizar(null);
-    } catch(err) {
-      finalizar(null);
-    }
+    }).catch(function(){ finalizar(null); });
   });
 
+  /* pré-carrega as fotos das camadas pra troca ser instantânea */
+  Object.keys(MONTADOR_FOTOS).forEach(function(k){
+    const f = MONTADOR_FOTOS[k];
+    [f.u, f.u2].forEach(function(u){ if (u) { const im = new Image(); im.src = u; } });
+  });
   atualizarMontador(null);
 
   renderizar();
